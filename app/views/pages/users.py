@@ -56,17 +56,20 @@ class UsersPage(BasePage):
         self.button_frame = ctk.CTkFrame(self.form_frame)
         self.button_frame.pack(fill="x", padx=10, pady=10)
 
-        self.add_button = ctk.CTkButton(self.button_frame, fg_color=("#34648B", "teal"), text="Adicionar Usuário", width=100, command=self.add_user)
-        self.add_button.pack(pady=15, padx=(50, 0), side="left")
+        self.add_button = ctk.CTkButton(self.button_frame, fg_color=("#34648B", "teal"), text="Adicionar", width=100, command=self.add_user)
+        self.add_button.pack(pady=15, padx=(5, 0), side="left")
         
-        self.update_button = ctk.CTkButton(self.button_frame, fg_color=("#34648B", "teal"), text="Atualizar Usuário", width=100, command=self.update_user)
+        self.update_button = ctk.CTkButton(self.button_frame, fg_color=("#34648B", "teal"), text="Atualizar", width=100, command=self.update_user)
         self.update_button.pack(pady=15, padx=(5, 0), side="left")
         
-        self.pdf_button = ctk.CTkButton(self.button_frame, fg_color=("#34648B", "teal"), text="Gerar PDF", width=100, command=self.gerar_pdf_usuarios)
-        self.pdf_button.pack(pady=15, padx=(5, 0), side="left")
+        self.pdf_button = ctk.CTkButton(self.button_frame, fg_color=("#34648B", "teal"), text="PDF", width=100, command=self.gerar_pdf_usuarios)
+        self.pdf_button.pack(pady=15, padx=(4, 0), side="left")
+        
+        self.limpar_button = ctk.CTkButton(self.button_frame, fg_color=("#34648B", "teal"), text="Limpar", width=100, command=self.clear_form)
+        self.limpar_button.pack(pady=15, padx=(4, 0), side="left"
         
         self.delete_button = ctk.CTkButton(self.button_frame, fg_color=("#34648B", "teal"), text="Excluir Usuário", width=100, command=self.delete_user)
-        self.delete_button.pack(pady=15, padx=(5, 10), side="left")
+        self.delete_button.pack(pady=15, padx=(4, 5), side="left")
 
         self.table_frame = ctk.CTkFrame(self)
         self.table_frame.pack(padx=20, pady=5, fill="both", expand=True)
