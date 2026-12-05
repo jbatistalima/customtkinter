@@ -66,7 +66,7 @@ class UsersPage(BasePage):
         self.pdf_button.pack(pady=15, padx=(4, 0), side="left")
         
         self.limpar_button = ctk.CTkButton(self.button_frame, fg_color=("#34648B", "teal"), text="Limpar", width=100, command=self.clear_form)
-        self.limpar_button.pack(pady=15, padx=(4, 0), side="left"
+        self.limpar_button.pack(pady=15, padx=(4, 0), side="left")
         
         self.delete_button = ctk.CTkButton(self.button_frame, fg_color=("#34648B", "teal"), text="Excluir Usuário", width=100, command=self.delete_user)
         self.delete_button.pack(pady=15, padx=(4, 5), side="left")
