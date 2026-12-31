@@ -26,40 +26,48 @@ class CategoriesPage(BasePage):
         self.entry_description = ctk.CTkEntry(self.form_frame, placeholder_text="Descrição (opcional)")
         self.entry_description.pack(padx=10, pady=5, fill="x")
 
+        # Botões lado a lado
+        actions_frame = ctk.CTkFrame(self.form_frame, fg_color="transparent")
+        actions_frame.pack(padx=10, pady=(5, 10), fill="x")
+        actions_frame.grid_columnconfigure(0, weight=1)
+        actions_frame.grid_columnconfigure(1, weight=1)
+        actions_frame.grid_columnconfigure(2, weight=1)
+        
         # Botão principal (alterna entre Adicionar e Salvar Alterações)
         self.btn_save = ctk.CTkButton(
-            self.form_frame, 
+            actions_frame, 
             fg_color=("#34648B", "teal"), 
             text="Adicionar categoria", 
             command=self.save_category
         )   
-        self.btn_save.pack(padx=10, pady=10, fill="x")
+        self.btn_save.grid(row=0, column=0, padx=(0, 5), sticky="ew")
 
         # Botão cancelar edição (fica oculto até o duplo clique)
         self.btn_cancel_edit = ctk.CTkButton(
-            self.form_frame, 
-            fg_color="#555555", 
+            actions_frame, 
+            fg_color="#777777", 
             text="Cancelar Edição", 
             command=self.clear_form
         )
 
+        btn_pdf = ctk.CTkButton(
+            actions_frame, 
+            fg_color=("#B45309"), 
+            text="Gerar PDF", 
+            width=60, 
+            command=self.gerar_pdf_categorias
+        )
+        btn_pdf.grid(row=0, column=1, padx=5, sticky="ew")
+
         btn_delete = ctk.CTkButton(
-            self.form_frame, 
+            actions_frame, 
             text="Excluir", 
             width=60, 
             fg_color="#8f1309", 
             command=self.delete_selected
         )
-        btn_delete.pack(padx=10, pady=(5, 10), fill="x")
+        btn_delete.grid(row=0, column=2, padx=(5, 0), sticky="ew")   
         
-        btn_pdf = ctk.CTkButton(
-            self.form_frame, 
-            fg_color=("#34648B", "teal"), 
-            text="Gerar PDF", 
-            width=60, 
-            command=self.gerar_pdf_categorias
-        )
-        btn_pdf.pack(padx=10, pady=(5, 10), fill="x")
 
         # Estilo da tabela
         style = ttk.Style()
@@ -106,7 +114,7 @@ class CategoriesPage(BasePage):
         self.editing_category_id = category.id
         self.form_title.configure(text="Editar Categoria")
         self.btn_save.configure(text="Salvar Alterações", fg_color="#2e7d32")
-        self.btn_cancel_edit.pack(padx=10, pady=(0, 10), fill="x", after=self.btn_save)
+        self.btn_cancel_edit.grid(row=1, column=0, columnspan=3, pady=(8, 0), sticky="ew")
 
 
     def save_category(self):
@@ -148,7 +156,7 @@ class CategoriesPage(BasePage):
         self.editing_category_id = None
         self.form_title.configure(text="Cadastrar Nova Categoria")
         self.btn_save.configure(text="Adicionar categoria", fg_color=("#34648B", "teal"))
-        self.btn_cancel_edit.pack_forget()
+        self.btn_cancel_edit.grid_forget()
 
 
     def refresh_list(self):
@@ -205,3 +213,4 @@ class CategoriesPage(BasePage):
         nome_arquivo = gerar_relatorio_categorias(categorias)
         messagebox.showinfo("Sucesso", f"Relatório de categorias gerado com sucesso!\nArquivo: {nome_arquivo}")
 
+    
