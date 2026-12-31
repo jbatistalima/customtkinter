@@ -19,6 +19,7 @@ class UsersPage(BasePage):
         self._create_widgets()
         self.refresh_list()
 
+
     def _show_access_denied(self):
         access_denied_label = ctk.CTkLabel(self, text="Acesso negado. Apenas administradores podem acessar esta página.", font=("Arial", 14, "bold"), text_color="red")
         access_denied_label.pack(pady=20)
@@ -48,37 +49,43 @@ class UsersPage(BasePage):
         self.entry_position.pack(pady=5, padx=10, fill="x")
 
         self.entry_password = ctk.CTkEntry(self.form_frame, placeholder_text="Senha", show="*")
-        self.entry_password.pack(pady=5, padx=10, fill="x") 
-
+        self.entry_password.pack(pady=5, padx=10, fill="x")
+        
         self.admin_checkbox = ctk.CTkCheckBox(self.form_frame, text="Administrador")
-        self.admin_checkbox.pack(padx=10, side="left", pady=15)
+        self.admin_checkbox.pack(padx=10, side="left", pady=5)
 
         self.button_frame = ctk.CTkFrame(self.form_frame)
-        self.button_frame.pack(fill="x", padx=10, pady=10)
+        self.button_frame.pack(fill="x", padx=10, pady=5)
+
 
         self.add_button = ctk.CTkButton(self.button_frame, fg_color=("#34648B", "teal"), text="Adicionar", width=100, command=self.add_user)
-        self.add_button.pack(pady=15, padx=(5, 0), side="left")
+        self.add_button.pack(pady=5, padx=(5, 0), side="left", fill="x", expand=True)
         
         self.update_button = ctk.CTkButton(self.button_frame, fg_color=("#34648B", "teal"), text="Atualizar", width=100, command=self.update_user)
-        self.update_button.pack(pady=15, padx=(5, 0), side="left")
+        self.update_button.pack(pady=5, padx=(4, 0), side="left", fill="x", expand=True)
         
-        self.pdf_button = ctk.CTkButton(self.button_frame, fg_color=("#34648B", "teal"), text="PDF", width=100, command=self.gerar_pdf_usuarios)
-        self.pdf_button.pack(pady=15, padx=(4, 0), side="left")
-        
-        self.limpar_button = ctk.CTkButton(self.button_frame, fg_color=("#34648B", "teal"), text="Limpar", width=100, command=self.clear_form)
-        self.limpar_button.pack(pady=15, padx=(4, 0), side="left")
-        
-        self.delete_button = ctk.CTkButton(self.button_frame, fg_color=("#34648B", "teal"), text="Excluir Usuário", width=100, command=self.delete_user)
-        self.delete_button.pack(pady=15, padx=(4, 5), side="left")
+        self.pdf_button = ctk.CTkButton(self.button_frame, fg_color=("#B45309"), text="PDF", width=100, command=self.gerar_pdf_usuarios)
+        self.pdf_button.pack(pady=5, padx=(4, 0), side="left", fill="x", expand=True)
 
+        self.clear_button = ctk.CTkButton(self.button_frame, fg_color=("#777777"), text="Limpar", width=100, command=self.clear_form)
+        self.clear_button.pack(pady=5, padx=(4, 0), side="left", fill="x", expand=True)
+        
+        self.delete_button = ctk.CTkButton(self.button_frame, fg_color=("#8f1309"), text="Excluir", width=100, command=self.delete_user)
+        self.delete_button.pack(pady=5, padx=(4, 5), side="left", fill="x", expand=True)
+
+
+        style = ttk.Style()
+        style.configure("Custom.Treeview", font=('Arial', 10), rowheight=28)
+        style.configure("Treeview.Heading", font=('Arial', 12, 'bold')) 
+        
         self.table_frame = ctk.CTkFrame(self)
-        self.table_frame.pack(padx=20, pady=5, fill="both", expand=True)
+        self.table_frame.pack(padx=10, pady=5, fill="x", expand=True)
 
         self.table_frame.grid_rowconfigure(0, weight=1)
         self.table_frame.grid_columnconfigure(0, weight=1)
 
 
-        self.tree = ttk.Treeview(self.table_frame, columns=("nome", "usuario", "email", "cargo", "perfil"), show="headings")
+        self.tree = ttk.Treeview(self.table_frame, columns=("nome", "usuario", "email", "cargo", "perfil"), style="Custom.Treeview", show="headings")
 
         scrollbar = ttk.Scrollbar(self.table_frame, orient="vertical", command=self.tree.yview)
 
@@ -100,6 +107,7 @@ class UsersPage(BasePage):
         self.tree.column("perfil", width=80)  
 
         self.tree.bind("<Double-1>", self.load_selected_user)
+
         
     def add_user(self):
 
@@ -277,4 +285,6 @@ class UsersPage(BasePage):
             return
         from app.utils.pdf_reports import gerar_relatorio_usuarios
         nome_arquivo = gerar_relatorio_usuarios(users)
-        messagebox.showinfo("Sucesso", f"Relatório de usuários gerado com sucesso!\nArquivo: {nome_arquivo}")            
+        messagebox.showinfo("Sucesso", f"Relatório de usuários gerado com sucesso!\nArquivo: {nome_arquivo}")  
+        
+                  
