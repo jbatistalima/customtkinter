@@ -380,3 +380,90 @@ def gerar_relatorio_usuarios(usuarios):
     pdf.save()
 
     return nome_arquivo 
+
+
+def gerar_relatorio_validades(batches):
+
+    agora = datetime.now()
+    hoje = agora.date()
+
+    pasta = obter_pasta_relatorios("validades")
+
+    nome_arquivo = os.path.join(
+        pasta,
+        f"validades_{agora.strftime('%Y%m%d_%H%M%S')}.pdf"
+    )
+
+    pdf = canvas.Canvas(nome_arquivo, pagesize=A4)
+
+    largura, altura = A4
+
+    y = altura - 40
+
+    pdf.setFont("Helvetica-Bold", 16)
+    pdf.drawString(30, y, "RELATÓRIO DE CONTROLE DE VALIDADES")
+
+    y -= 20
+
+    pdf.setFont("Helvetica", 10)
+    pdf.drawString(30, y, f"Gerado em: {agora.strftime('%d/%m/%Y %H:%M')}")
+
+    y -= 30
+
+    # Cabeçalho das colunas
+    pdf.setFont("Helvetica-Bold", 10)
+    pdf.drawString(30, y, "Produto")
+    pdf.drawString(220, y, "Lote")
+    pdf.drawString(310, y, "Validade")
+    pdf.drawString(395, y, "Qtd")
+    pdf.drawString(450, y, "Status")
+
+    y -= 8
+    pdf.line(30, y, 550, y)
+    y -= 18
+
+    pdf.setFont("Helvetica", 9)
+
+    if not batches:
+        pdf.drawString(30, y, "Nenhum lote ativo encontrado no estoque.")
+    else:
+        for batch in batches:
+            dias_restantes = (batch.expiration_date - hoje).days
+
+            if dias_restantes < 0:
+                status = f"VENCIDO ({abs(dias_restantes)}d)"
+                pdf.setFillColorRGB(0.8, 0.1, 0.1)  # Vermelho para vencido
+            elif dias_restantes <= 30:
+                status = f"Vence em {dias_restantes}d"
+                pdf.setFillColorRGB(0.8, 0.4, 0.0)  # Laranja para alerta (<= 30 dias)
+            else:
+                status = "No prazo"
+                pdf.setFillColorRGB(0, 0, 0)        # Preto normal
+
+            pdf.drawString(30, y, batch.product.name[:32])
+            pdf.drawString(220, y, str(batch.batch_code))
+            pdf.drawString(310, y, batch.expiration_date.strftime("%d/%m/%Y"))
+            pdf.drawString(395, y, str(batch.current_amount))
+            pdf.drawString(450, y, status)
+
+            # Volta a cor para preto após imprimir a linha
+            pdf.setFillColorRGB(0, 0, 0)
+            y -= 18
+
+            if y <= 60:
+                pdf.showPage()
+                y = altura - 40
+                pdf.setFont("Helvetica-Bold", 10)
+                pdf.drawString(30, y, "Produto")
+                pdf.drawString(220, y, "Lote")
+                pdf.drawString(310, y, "Validade")
+                pdf.drawString(395, y, "Qtd")
+                pdf.drawString(450, y, "Status")
+                y -= 8
+                pdf.line(30, y, 550, y)
+                y -= 18
+                pdf.setFont("Helvetica", 9)
+
+    pdf.save()
+
+    return nome_arquivo
