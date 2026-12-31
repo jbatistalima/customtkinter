@@ -8,7 +8,7 @@ from app.models.movement import Movement
 
 def create_tables():
     with db:
-        db.create_tables([User, Category, Supplier, Product, Movement, ])
+        db.create_tables([User, Category, Supplier, Product, Movement, Batch, ])
 
 def create_admin():
     """Criar o usuario root(admin do sistema)"""
