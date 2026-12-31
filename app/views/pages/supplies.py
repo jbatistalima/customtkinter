@@ -29,40 +29,51 @@ class SuppliesPage(BasePage):
         self.entry_description = ctk.CTkEntry(self.form_frame, placeholder_text="Descrição do fornecedor (opcional)")
         self.entry_description.pack(padx=10, pady=10, fill="x")
 
+        # Botão excluir e gerar PDF lado a lado
+        self.actions_frame = ctk.CTkFrame(self.form_frame, fg_color="transparent")
+        self.actions_frame.pack(padx=10, pady=(5, 10), fill="x")
+        # self.actions_frame.grid_columnconfigure(0, weight=1)
+        # self.actions_frame.grid_columnconfigure(1, weight=1)
+        # self.actions_frame.grid_columnconfigure(2, weight=1)
+
+        self.actions_frame.grid_columnconfigure(
+        (0, 1, 2), weight=1, uniform="equal")
+        
         # Botão principal (alterna entre Adicionar e Salvar Alterações)
         self.btn_save = ctk.CTkButton(
-            self.form_frame, 
+            self.actions_frame, 
             fg_color=("#34648B", "teal"), 
             text="Adicionar Fornecedor", 
             command=self.save_supplier
         )
-        self.btn_save.pack(padx=10, pady=(5, 10), fill="x")
+        self.btn_save.grid(row=0, column=0, padx=(0, 5), sticky="ew")  
 
-        # Botão cancelar edição (fica oculto até o duplo clique)
-        self.btn_cancel_edit = ctk.CTkButton(
-            self.form_frame, 
-            fg_color="#555555", 
-            text="Cancelar Edição", 
-            command=self.clear_form
+        btn_pdf = ctk.CTkButton(
+            self.actions_frame, 
+            fg_color=("#B45309"), 
+            text="Gerar PDF", 
+            width=60, 
+            command=self.gerar_pdf_fornecedores
         )
+        btn_pdf.grid(row=0, column=1, padx=(0, 5), sticky="ew")
 
         btn_delete = ctk.CTkButton(
-            self.form_frame, 
+            self.actions_frame, 
             text="Excluir", 
             width=60, 
             fg_color="#8f1309", 
             command=self.delete_selected
         )
-        btn_delete.pack(padx=10, pady=(5, 10), fill="x")   
-        
-        btn_pdf = ctk.CTkButton(
+        btn_delete.grid(row=0, column=2, padx=(0, 5), sticky="ew") 
+
+        # Botão cancelar edição (fica oculto até o duplo clique)
+        self.btn_cancel_edit = ctk.CTkButton(
             self.form_frame, 
-            fg_color=("#34648B", "teal"), 
-            text="Gerar PDF", 
-            width=60, 
-            command=self.gerar_pdf_fornecedores
-        )
-        btn_pdf.pack(padx=10, pady=(5, 10), fill="x")
+            fg_color="#777777", 
+            text="Cancelar Edição", 
+            command=self.clear_form
+        )  
+        
 
         style = ttk.Style()
         style.configure("Custom.Treeview", font=('Arial', 10), rowheight=35)
@@ -115,7 +126,7 @@ class SuppliesPage(BasePage):
         self.editing_supplier_id = supplier.id
         self.label_title.configure(text="Editar Fornecedor")
         self.btn_save.configure(text="Salvar Alterações", fg_color="#2e7d32")
-        self.btn_cancel_edit.pack(padx=10, pady=(0, 10), fill="x", after=self.btn_save)
+        self.btn_cancel_edit.pack(padx=10, pady=(0, 10), fill="x", after=self.actions_frame)  # Garante que o botão fique abaixo dos outros
 
     def save_supplier(self):
         name = self.entry_name.get().strip()
